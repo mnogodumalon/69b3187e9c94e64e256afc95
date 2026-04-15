@@ -3,21 +3,6 @@
 export type LookupValue = { key: string; label: string };
 export type GeoLocation = { lat: number; long: number; info?: string };
 
-export interface KursleiterVerwaltung {
-  record_id: string;
-  createdat: string;
-  updatedat: string | null;
-  fields: {
-    nachname?: string;
-    email?: string;
-    telefon?: string;
-    qualifikationen?: string;
-    yoga_stile?: LookupValue[];
-    profilbild?: string;
-    vorname?: string;
-  };
-}
-
 export interface KursVerwaltung {
   record_id: string;
   createdat: string;
@@ -56,33 +41,39 @@ export interface TeilnehmerAnmeldung {
   };
 }
 
+export interface KursleiterVerwaltung {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    nachname?: string;
+    email?: string;
+    telefon?: string;
+    qualifikationen?: string;
+    yoga_stile?: LookupValue[];
+    profilbild?: string;
+    vorname?: string;
+  };
+}
+
 export const APP_IDS = {
-  KURSLEITER_VERWALTUNG: '69b3185fa9e25f2ff0f4182c',
   KURS_VERWALTUNG: '69b3186213a4ecabcd9dd952',
   TEILNEHMER_ANMELDUNG: '69b318630c18e5e5bf231864',
+  KURSLEITER_VERWALTUNG: '69b3185fa9e25f2ff0f4182c',
 } as const;
 
 
 export const LOOKUP_OPTIONS: Record<string, Record<string, {key: string, label: string}[]>> = {
-  kursleiter_verwaltung: {
-    yoga_stile: [{ key: "hatha", label: "Hatha Yoga" }, { key: "vinyasa", label: "Vinyasa Yoga" }, { key: "yin", label: "Yin Yoga" }, { key: "ashtanga", label: "Ashtanga Yoga" }, { key: "restorative", label: "Restorative Yoga" }, { key: "kundalini", label: "Kundalini Yoga" }, { key: "power", label: "Power Yoga" }, { key: "bikram", label: "Bikram Yoga" }],
-  },
-  kurs_verwaltung: {
+  'kurs_verwaltung': {
     kurstyp: [{ key: "vinyasa", label: "Vinyasa Yoga" }, { key: "yin", label: "Yin Yoga" }, { key: "ashtanga", label: "Ashtanga Yoga" }, { key: "restorative", label: "Restorative Yoga" }, { key: "kundalini", label: "Kundalini Yoga" }, { key: "power", label: "Power Yoga" }, { key: "bikram", label: "Bikram Yoga" }, { key: "hatha", label: "Hatha Yoga" }],
     schwierigkeitsgrad: [{ key: "anfaenger", label: "Anfänger" }, { key: "fortgeschrittene", label: "Fortgeschrittene" }, { key: "alle", label: "Alle Niveaus" }],
+  },
+  'kursleiter_verwaltung': {
+    yoga_stile: [{ key: "hatha", label: "Hatha Yoga" }, { key: "vinyasa", label: "Vinyasa Yoga" }, { key: "yin", label: "Yin Yoga" }, { key: "ashtanga", label: "Ashtanga Yoga" }, { key: "restorative", label: "Restorative Yoga" }, { key: "kundalini", label: "Kundalini Yoga" }, { key: "power", label: "Power Yoga" }, { key: "bikram", label: "Bikram Yoga" }],
   },
 };
 
 export const FIELD_TYPES: Record<string, Record<string, string>> = {
-  'kursleiter_verwaltung': {
-    'nachname': 'string/text',
-    'email': 'string/email',
-    'telefon': 'string/tel',
-    'qualifikationen': 'string/textarea',
-    'yoga_stile': 'multiplelookup/checkbox',
-    'profilbild': 'file',
-    'vorname': 'string/text',
-  },
   'kurs_verwaltung': {
     'kursname': 'string/text',
     'kursbeschreibung': 'string/textarea',
@@ -109,15 +100,24 @@ export const FIELD_TYPES: Record<string, Record<string, string>> = {
     'tn_vorname': 'string/text',
     'tn_nachname': 'string/text',
   },
+  'kursleiter_verwaltung': {
+    'nachname': 'string/text',
+    'email': 'string/email',
+    'telefon': 'string/tel',
+    'qualifikationen': 'string/textarea',
+    'yoga_stile': 'multiplelookup/checkbox',
+    'profilbild': 'file',
+    'vorname': 'string/text',
+  },
 };
 
 type StripLookup<T> = {
-  [K in keyof T]: T[K] extends LookupValue | undefined ? string | undefined
-    : T[K] extends LookupValue[] | undefined ? string[] | undefined
+  [K in keyof T]: T[K] extends LookupValue | undefined ? string | LookupValue | undefined
+    : T[K] extends LookupValue[] | undefined ? string[] | LookupValue[] | undefined
     : T[K];
 };
 
 // Helper Types for creating new records (lookup fields as plain strings for API)
-export type CreateKursleiterVerwaltung = StripLookup<KursleiterVerwaltung['fields']>;
 export type CreateKursVerwaltung = StripLookup<KursVerwaltung['fields']>;
 export type CreateTeilnehmerAnmeldung = StripLookup<TeilnehmerAnmeldung['fields']>;
+export type CreateKursleiterVerwaltung = StripLookup<KursleiterVerwaltung['fields']>;
