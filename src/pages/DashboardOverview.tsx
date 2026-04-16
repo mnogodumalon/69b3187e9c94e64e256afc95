@@ -8,7 +8,7 @@ import { LivingAppsService, extractRecordId, createRecordUrl } from '@/services/
 import { formatDate, formatCurrency } from '@/lib/formatters';
 import { AI_PHOTO_SCAN } from '@/config/ai-features';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AlertCircle, Plus, Pencil, Trash2, Users, BookOpen, User, MapPin, Clock, ChevronRight, X, Search, Dumbbell } from 'lucide-react';
+import { IconAlertCircle, IconPlus, IconPencil, IconTrash, IconUsers, IconBook, IconUser, IconMapPin, IconClock, IconChevronRight, IconX, IconSearch, IconBarbell } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -127,20 +127,20 @@ export default function DashboardOverview() {
           title="Kurse"
           value={String(totalKurse)}
           description="Insgesamt aktiv"
-          icon={<BookOpen size={18} className="text-muted-foreground" />}
+          icon={<IconBook size={18} stroke={1.5} className="text-muted-foreground" />}
         />
         <StatCard
           title="Teilnehmer"
           value={String(totalTeilnehmer)}
           description="Anmeldungen gesamt"
-          icon={<Users size={18} className="text-muted-foreground" />}
+          icon={<IconUsers size={18} stroke={1.5} className="text-muted-foreground" />}
         />
         <div className="col-span-2 sm:col-span-1">
           <StatCard
             title="Kursleiter"
             value={String(totalKursleiter)}
             description="Im System"
-            icon={<User size={18} className="text-muted-foreground" />}
+            icon={<IconUser size={18} stroke={1.5} className="text-muted-foreground" />}
           />
         </div>
       </div>
@@ -152,7 +152,7 @@ export default function DashboardOverview() {
           {/* Search + filter bar */}
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1 min-w-0">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground shrink-0" />
+              <IconSearch size={14} stroke={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground shrink-0" />
               <Input
                 className="pl-8 h-9 text-sm"
                 placeholder="Kurs, Ort oder Leiter suchen…"
@@ -165,7 +165,7 @@ export default function DashboardOverview() {
               className="shrink-0"
               onClick={() => setKursDialog({ open: true })}
             >
-              <Plus size={14} className="shrink-0" />
+              <IconPlus size={14} stroke={1.5} className="shrink-0" />
               <span className="hidden sm:inline ml-1">Neuer Kurs</span>
             </Button>
           </div>
@@ -195,13 +195,13 @@ export default function DashboardOverview() {
           <div className="flex flex-col gap-2 overflow-y-auto">
             {filteredKurse.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 gap-3 text-center">
-                <Dumbbell size={40} className="text-muted-foreground opacity-40" />
+                <IconBarbell size={40} stroke={1.5} className="text-muted-foreground opacity-40" />
                 <p className="text-sm text-muted-foreground">
                   {search || filterTyp !== 'alle' ? 'Keine Kurse gefunden.' : 'Noch keine Kurse. Erstelle den ersten!'}
                 </p>
                 {!search && filterTyp === 'alle' && (
                   <Button size="sm" variant="outline" onClick={() => setKursDialog({ open: true })}>
-                    <Plus size={14} className="mr-1" /> Kurs erstellen
+                    <IconPlus size={14} stroke={1.5} className="mr-1" /> Kurs erstellen
                   </Button>
                 )}
               </div>
@@ -238,20 +238,20 @@ export default function DashboardOverview() {
                           )}
                           {kurs.kursleiterName && (
                             <span className="flex items-center gap-1 text-xs text-muted-foreground min-w-0">
-                              <User size={11} className="shrink-0" />
+                              <IconUser size={11} stroke={1.5} className="shrink-0" />
                               <span className="truncate">{kurs.kursleiterName}</span>
                             </span>
                           )}
                           {(kurs.fields.stadt || kurs.fields.raum) && (
                             <span className="flex items-center gap-1 text-xs text-muted-foreground min-w-0">
-                              <MapPin size={11} className="shrink-0" />
+                              <IconMapPin size={11} stroke={1.5} className="shrink-0" />
                               <span className="truncate">{[kurs.fields.raum, kurs.fields.stadt].filter(Boolean).join(', ')}</span>
                             </span>
                           )}
                         </div>
                         {kurs.fields.startdatum && (
                           <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
-                            <Clock size={11} className="shrink-0" />
+                            <IconClock size={11} stroke={1.5} className="shrink-0" />
                             {formatDate(kurs.fields.startdatum)}
                             {kurs.fields.enddatum && <> – {formatDate(kurs.fields.enddatum)}</>}
                           </div>
@@ -259,13 +259,13 @@ export default function DashboardOverview() {
                       </div>
                       <div className="flex flex-col items-end gap-1.5 shrink-0">
                         <div className="flex items-center gap-1">
-                          <Users size={12} className="text-muted-foreground" />
+                          <IconUsers size={12} stroke={1.5} className="text-muted-foreground" />
                           <span className="text-xs font-medium">{tnCount}{maxTn > 0 ? `/${maxTn}` : ''}</span>
                         </div>
                         {kurs.fields.preis != null && (
                           <span className="text-xs text-muted-foreground">{formatCurrency(kurs.fields.preis)}</span>
                         )}
-                        <ChevronRight size={14} className={`text-muted-foreground transition-transform ${isSelected ? 'rotate-90' : ''}`} />
+                        <IconChevronRight size={14} stroke={1.5} className={`text-muted-foreground transition-transform ${isSelected ? 'rotate-90' : ''}`} />
                       </div>
                     </div>
                     {/* Capacity bar */}
@@ -290,7 +290,7 @@ export default function DashboardOverview() {
         <div className="lg:col-span-3">
           {!selectedKurs ? (
             <div className="h-full min-h-[300px] rounded-2xl border border-dashed border-border flex flex-col items-center justify-center gap-3 p-8 text-center">
-              <BookOpen size={48} className="text-muted-foreground opacity-30" />
+              <IconBook size={48} stroke={1.5} className="text-muted-foreground opacity-30" />
               <div>
                 <p className="font-medium text-foreground">Kurs auswählen</p>
                 <p className="text-sm text-muted-foreground mt-1">Klicke auf einen Kurs links, um Details und Teilnehmer zu sehen.</p>
@@ -319,7 +319,7 @@ export default function DashboardOverview() {
                       className="h-8 w-8"
                       onClick={() => setKursDialog({ open: true, record: selectedKurs })}
                     >
-                      <Pencil size={14} />
+                      <IconPencil size={14} stroke={1.5} />
                     </Button>
                     <Button
                       size="icon"
@@ -327,7 +327,7 @@ export default function DashboardOverview() {
                       className="h-8 w-8 text-destructive hover:text-destructive"
                       onClick={() => setDeleteKurs(selectedKurs)}
                     >
-                      <Trash2 size={14} />
+                      <IconTrash size={14} stroke={1.5} />
                     </Button>
                     <Button
                       size="icon"
@@ -335,7 +335,7 @@ export default function DashboardOverview() {
                       className="h-8 w-8"
                       onClick={() => setSelectedKurs(null)}
                     >
-                      <X size={14} />
+                      <IconX size={14} stroke={1.5} />
                     </Button>
                   </div>
                 </div>
@@ -408,21 +408,21 @@ export default function DashboardOverview() {
                       defaultKursId: selectedKurs.record_id,
                     })}
                   >
-                    <Plus size={13} className="mr-1 shrink-0" />
+                    <IconPlus size={13} stroke={1.5} className="mr-1 shrink-0" />
                     <span>Anmelden</span>
                   </Button>
                 </div>
 
                 {selectedKursTeilnehmer.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-10 gap-2 text-center">
-                    <Users size={32} className="text-muted-foreground opacity-30" />
+                    <IconUsers size={32} stroke={1.5} className="text-muted-foreground opacity-30" />
                     <p className="text-sm text-muted-foreground">Noch keine Teilnehmer angemeldet.</p>
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={() => setTnDialog({ open: true, defaultKursId: selectedKurs.record_id })}
                     >
-                      <Plus size={13} className="mr-1" /> Ersten Teilnehmer anmelden
+                      <IconPlus size={13} stroke={1.5} className="mr-1" /> Ersten Teilnehmer anmelden
                     </Button>
                   </div>
                 ) : (
@@ -454,7 +454,7 @@ export default function DashboardOverview() {
                             className="h-7 w-7"
                             onClick={() => setTnDialog({ open: true, record: tn })}
                           >
-                            <Pencil size={12} />
+                            <IconPencil size={12} stroke={1.5} />
                           </Button>
                           <Button
                             size="icon"
@@ -462,7 +462,7 @@ export default function DashboardOverview() {
                             className="h-7 w-7 text-destructive hover:text-destructive"
                             onClick={() => setDeleteTn(tn)}
                           >
-                            <Trash2 size={12} />
+                            <IconTrash size={12} stroke={1.5} />
                           </Button>
                         </div>
                       </div>
@@ -480,13 +480,13 @@ export default function DashboardOverview() {
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-semibold text-base">Kursleiter</h2>
           <Button size="sm" variant="outline" onClick={() => setKursleiterDialog({ open: true })}>
-            <Plus size={13} className="mr-1 shrink-0" />
+            <IconPlus size={13} stroke={1.5} className="mr-1 shrink-0" />
             Kursleiter hinzufügen
           </Button>
         </div>
         {kursleiterVerwaltung.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border py-10 flex flex-col items-center gap-2 text-center">
-            <User size={32} className="text-muted-foreground opacity-30" />
+            <IconUser size={32} stroke={1.5} className="text-muted-foreground opacity-30" />
             <p className="text-sm text-muted-foreground">Noch keine Kursleiter erfasst.</p>
           </div>
         ) : (
@@ -530,7 +530,7 @@ export default function DashboardOverview() {
                         className="h-7 w-7"
                         onClick={() => setKursleiterDialog({ open: true, record: kl })}
                       >
-                        <Pencil size={12} />
+                        <IconPencil size={12} stroke={1.5} />
                       </Button>
                     </div>
                   </div>
@@ -545,7 +545,7 @@ export default function DashboardOverview() {
                     </div>
                   )}
                   <div className="flex items-center gap-2 mt-3 pt-3 border-t border-border">
-                    <BookOpen size={12} className="text-muted-foreground shrink-0" />
+                    <IconBook size={12} stroke={1.5} className="text-muted-foreground shrink-0" />
                     <span className="text-xs text-muted-foreground">{assignedCount} {assignedCount === 1 ? 'Kurs' : 'Kurse'} zugewiesen</span>
                   </div>
                 </div>
@@ -624,7 +624,7 @@ function DashboardError({ error, onRetry }: { error: Error; onRetry: () => void 
   return (
     <div className="flex flex-col items-center justify-center py-24 gap-4">
       <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center">
-        <AlertCircle size={22} className="text-destructive" />
+        <IconAlertCircle size={22} stroke={1.5} className="text-destructive" />
       </div>
       <div className="text-center">
         <h3 className="font-semibold text-foreground mb-1">Fehler beim Laden</h3>
